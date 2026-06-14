@@ -1,0 +1,650 @@
+/* Premium Gold Theme Variables - Matching Admin Dashboard */
+:root {
+    --gold-primary: #D4AF37;
+    --gold-light: #F9F1D7;
+    --gold-dark: #B8860B;
+    --bg-gray: #fcfcfc;
+    --text-main: #333;
+    --text-muted: #777;
+    --sidebar-width: 250px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--bg-gray);
+    color: var(--text-main);
+    display: flex;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Master Frame Layout Structure */
+.account-layout-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* Sidebar Navigation Drawer Structure - Gold Theme */
+.account-sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: white;
+    position: fixed;
+    border-right: 1px solid #eee;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-brand-section {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+    gap: 12px;
+}
+
+.brand-icon-wrapper {
+    width: 42px;
+    height: 42px;
+    background: var(--gold-primary);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.brand-details h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold-dark);
+    line-height: 1.2;
+}
+
+.brand-details p {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.sidebar-scroll-menu {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.sidebar-section-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 10px;
+    margin-top: 18px;
+}
+
+.sidebar-menu-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.sidebar-menu-item {
+    text-decoration: none;
+    background: var(--gold-light);
+    color: var(--gold-dark);
+    border-left: 4px solid var(--gold-primary);
+    padding: 12px;
+    display: block;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 8px;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-menu-item:hover {
+    background: #f8d04b;
+}
+
+.sidebar-menu-item.active {
+    background: var(--gold-light);
+    color: var(--gold-dark);
+    border-left: 4px solid var(--gold-primary);
+}
+
+.sidebar-menu-icon {
+    font-size: 14px;
+    width: 16px;
+}
+
+/* User Profile Pill - Gold Theme */
+.sidebar-profile-pill {
+    padding: 12px;
+    background: var(--gold-light);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    border: 1px solid var(--gold-primary);
+    transition: 0.3s ease;
+}
+
+.sidebar-profile-pill:hover {
+    background: #f8d04b;
+}
+
+.profile-avatar-circle {
+    width: 36px;
+    height: 36px;
+    background: var(--gold-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.profile-meta-info {
+    flex: 1;
+}
+
+.profile-name {
+    color: var(--gold-dark);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profile-role {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.profile-chevron {
+    font-size: 12px;
+    color: var(--gold-dark);
+}
+
+/* Layout Content Right Side Frame */
+.account-main-panel {
+    margin-left: 300px;
+    flex: 1;
+    padding: 40px;
+    width: calc(100% - var(--sidebar-width));
+}
+
+/* Header Content Row styling Structure */
+.account-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.header-greeting h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.header-greeting p {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.calendar-selector-dropdown {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 10px 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold-dark);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.header-notification-button {
+    width: 40px;
+    height: 40px;
+    background-color: #ffffff;
+    border: 1px solid var(--gold-primary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: var(--gold-dark);
+    cursor: pointer;
+}
+
+.notification-badge-red {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background-color: var(--gold-primary);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border: 2px solid #ffffff;
+}
+
+/* Premium Dashboard Metrics Panel Cards Row Structure - Gold Theme */
+.stats-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 28px;
+    margin-bottom: 32px;
+}
+
+.stats-card-premium {
+    background: #ffffff;
+    padding: 26px 30px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    border-left: 12px solid transparent;
+    transition: 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stats-card-premium:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 22px rgba(212, 175, 55, 0.35);
+}
+
+.stats-sparkline-area {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 45%;
+    height: 50%;
+    pointer-events: none;
+}
+
+.stats-card-header-row {
+    margin-bottom: 12px;
+}
+
+.stats-card-icon-container {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.stats-card-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.stats-card-value-display {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+}
+
+.stats-numeric-count {
+    font-size: 32px;
+    font-weight: 800;
+    color: #333;
+}
+
+.stats-amount-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.stats-amount-display {
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+}
+
+.stats-amount-label {
+    font-size: 10px;
+    color: #777;
+    font-weight: 500;
+}
+
+/* Color Identity Theme Modifications - Gold Theme */
+.card-blue {
+    border-left-color: #28a745;
+}
+
+.card-blue .stats-card-icon-container {
+    background-color: #e6f5e9;
+    color: #28a745;
+}
+
+.card-blue:hover {
+    box-shadow: 0 6px 22px rgba(40,167,69,0.35);
+}
+
+.card-green {
+    border-left-color: #f3c027;
+}
+
+.card-green .stats-card-icon-container {
+    background-color: #fff4d1;
+    color: #f3c027;
+}
+
+.card-green:hover {
+    box-shadow: 0 6px 22px rgba(243,192,39,0.35);
+}
+
+.card-purple {
+    border-left-color: var(--gold-primary);
+}
+
+.card-purple .stats-card-icon-container {
+    background-color: var(--gold-light);
+    color: var(--gold-dark);
+}
+
+.card-purple:hover {
+    box-shadow: 0 6px 22px rgba(212, 175, 55, 0.35);
+}
+
+.card-orange {
+    border-left-color: #dc3545;
+}
+
+.card-orange .stats-card-icon-container {
+    background-color: #fde2e2;
+    color: #dc3545;
+}
+
+.card-orange:hover {
+    box-shadow: 0 6px 22px rgba(220,53,69,0.35);
+}
+
+/* Workspace Component View Blocks */
+.dashboard-content-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+}
+
+.left-panel-tables-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.dashboard-content-card {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #f1f1f1;
+    margin-top: 30px;
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.08);
+}
+
+.card-header-bar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.gold-line {
+    width: 4px;
+    height: 24px;
+    background: var(--gold-primary);
+    margin-right: 12px;
+    border-radius: 3px;
+}
+
+.card-header-bar h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold-dark);
+}
+
+.btn-view-all {
+    background: none;
+    border: none;
+    color: var(--gold-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+/* Sleek Grid Data Display Layout - Gold Theme */
+.table-scroll-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.sleek-dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    margin-top: 10px;
+}
+
+.sleek-dashboard-table th {
+    text-align: left;
+    font-size: 13px;
+    text-transform: uppercase;
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    background: var(--gold-light);
+    color: var(--gold-dark);
+}
+
+.sleek-dashboard-table td {
+    padding: 14px 10px;
+    font-size: 14px;
+    border-bottom: 1px solid #f3f3f3;
+}
+
+.claim-id-link {
+    background: none;
+    border: none;
+    color: var(--gold-primary);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.claim-id-link:hover {
+    color: var(--gold-dark);
+}
+
+.employee-cell-meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.employee-name-bold {
+    font-weight: 600;
+    color: #333;
+}
+
+.employee-dept-subtitle {
+    font-size: 11px;
+    color: #777;
+    margin-top: 1px;
+}
+
+.amount-value-bold {
+    font-weight: 700;
+    color: #333;
+}
+
+.date-text-regular {
+    color: #555;
+}
+
+/* Call to Action Trigger Layout Styling - Gold Theme */
+.btn-process-payment-action {
+    background-color: var(--gold-primary);
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-process-payment-action:hover {
+    background-color: var(--gold-dark);
+}
+
+/* Action Display and Edit Button Styling */
+.action-display-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-edit-action {
+    background-color: #3b82f6;
+    color: #ffffff;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-edit-action:hover {
+    background-color: #2563eb;
+}
+
+/* Action Dropdown Styling - Gold Theme */
+.action-dropdown-container {
+    position: relative;
+    display: inline-block;
+}
+
+.action-dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: #ffffff;
+    min-width: 140px;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+    border-radius: 8px;
+    border: 1px solid var(--gold-primary);
+    z-index: 1000;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.action-dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 14px;
+    background: none;
+    border: none;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    color: #333;
+}
+
+.dropdown-action-btn:hover {
+    background-color: var(--gold-light);
+}
+
+.dropdown-action-btn.btn-paid {
+    color: #28a745;
+}
+
+.dropdown-action-btn.btn-paid:hover {
+    background-color: #e6f5e9;
+}
+
+.dropdown-action-btn.btn-hold {
+    color: #f3c027;
+}
+
+.dropdown-action-btn.btn-hold:hover {
+    background-color: #fff4d1;
+}
+
+.dropdown-action-btn.btn-reject {
+    color: #dc3545;
+}
+
+.dropdown-action-btn.btn-reject:hover {
+    background-color: #fde2e2;
+}
+
+.dropdown-action-btn i {
+    width: 14px;
+    text-align: center;
+}
+
+/* Logout Button - Gold Theme */
+.logout-btn {
+    background: #dc3545;
+    padding: 8px 16px;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: auto;
+    text-align: center;
+}
+
+.logout-btn:hover {
+    background: #b82f37;
+}

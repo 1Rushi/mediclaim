@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        /* Chat Modal Styling */
+        #chatModal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .chat-container {
+            background: white;
+            width: 350px;
+            margin: 10% auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        #chat-box {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            background: #f9f9f9;
+            gap: 10px;
+        }
+
+        .msg {
+            padding: 8px 12px;
+            border-radius: 12px;
+            max-width: 80%;
+            font-size: 14px;
+            margin: 2px 0;
+            word-wrap: break-word;
+        }
+
+        .msg-me {
+            align-self: flex-end;
+            background: #d4af37;
+            color: white;
+        }
+
+        .msg-them {
+            align-self: flex-start;
+            background: #e0e0e0;
+            color: black;
+        }
+
+        /* Dropdown Styling for Downloads */
+        .download-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 8px 12px;
+            text-decoration: none;
+            display: block;
+            font-size: 12px;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .show {
+            display: block;
+        }
+
+        #msg-admin-btn {
+            position: relative;
+        }
+
+        /* Required for badge positioning */
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4d4d;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 12px;
+            display: none;
+            /* Hidden by default */
+            border: 2px solid white;
+        }
+
+        /* Account Action Tag Styling */
+        .account-action-paid {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .account-action-hold {
+            background-color: #f59e0b;
+            color: white;
+        }
+
+        .account-action-reject {
+            background-color: #ef4444;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <input type="hidden" id="session_user_id" value="{{ session.get('user_id', 0) }}">
+    <input type="hidden" id="admin_target_id" value="{{ admin_id or 1 }}">
+
+    <div class="sidebar">
+        <div style="text-align:center; margin-bottom:15px;">
+            <img src="/static/images/image (5).png" alt="Logo" style="width:100px;">
+        </div>
+        <ul class="nav-links">
+            <li><a class="nav-item active" href="/employee-dashboard">Dashboard</a></li>
+            <li><a class="nav-item" href="/apply-claim">Apply Claim</a></li>
+            <!-- <li><a class="nav-item" href="/claim-status">Claim Status</a></li> -->
+            <li><a class="nav-item" href="/terms">Terms & Condisstions</a></li>
+            <li><a class="nav-item" href="/my-policy">My Policy</a></li>
+            <li><a class="nav-item" href="/helpdesk">FAQ / Helpdesk</a></li>
+        </ul>
+        <a href="/" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1>Employee Dashboard</h1>
+            <p>Welcome ✨ {{ session.get('name') or name }}</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <div class="status-card card-approved">
+                <span class="card-label">Approved</span>
+                <span class="card-value">{{ approved_count }}</span>
+            </div>
+            <div class="status-card card-pending">
+                <span class="card-label">Pending</span>
+                <span class="card-value">{{ pending_count }}</span>
+            </div>
+            <div class="status-card card-rejected">
+                <span class="card-label">Rejected</span>
+                <span class="card-value">{{ rejected_count }}</span>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <div class="table-header">
+                <div class="gold-line"></div>
+                <h2>Your Claims</h2>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Account Action</th>
+                        <th>Document</th>
+                        <th>Remark</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in claims %}
+                    <tr>
+                        <td>{{ c.id }}</td>
+                        <td>{{ c.claim_type }}</td>
+                        <td>{{ c.amount }}</td>
+                        <td><span class="tag {{ c.status|lower }}">{{ c.status }}</span></td>
+                        <td>
+                            {% if c.account_action %}
+                                <span class="tag account-action-{{ c.account_action|lower }}" style="font-weight: bold;">
+                                    {{ c.account_action }}
+                                </span>
+                            {% else %}
+                                <span style="color: #94a3b8; font-style: italic;">Pending</span>
+                            {% endif %}
+                        </td>
+                        <!-- <td>
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
+                                {% if c.document_path %}
+                                    <div style="display: flex; gap: 5px;">
+                                        <a href="/static/uploads/{{ c.document_path.split(',')[0] }}" target="_blank"
+                                           style="color: #2196F3; font-weight: bold; text-decoration: none; font-size: 13px; padding: 4px 8px; border: 1px solid #2196F3; border-radius: 4px;">
+                                           👁️ View
+                                        </a>
+
+                                        <div class="download-dropdown">
+                                            <button onclick="toggleDropdown('drop-{{ c.id }}')" 
+                                                    style="background: #4CAF50; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold;">
+                                                📥 Download
+                                            </button>
+                                            <div id="drop-{{ c.id }}" class="dropdown-content">
+                                                {% for file in c.document_path.split(',') %}
+                                                    <a href="/static/uploads/{{ file.strip() }}" download>File {{ loop.index }}</a>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% else %}
+                                    <span style="color: #999; font-size: 12px;">No Doc</span>
+                                {% endif %}
+
+                                <button type="button" onclick="openReuploadModal('{{ c.id }}')"
+                                    style="background: #d4af37; color: white; border: none; padding: 4px 8px; width: fit-content; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold;">
+                                    🔄 Re-upload
+                                </button>
+                            </div>
+                        </td> -->
+
+                        <td>
+                            <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+                                {% if c.document_path %}
+                                <div style="display: flex; flex-direction: column; gap: 5px; width: 100%;">
+                        
+                                    <div class="dropdown-container" style="position: relative; width: 120px;">
+                                        <button onclick="toggleDropdown('view-user-{{ c.id }}')"
+                                            style="background: #2196F3; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; width: 100%; display: flex; align-items: center; justify-content: center; gap: 4px;">
+                                            👁️ View Docs
+                                        </button>
+                                        <div id="view-user-{{ c.id }}" class="dropdown-content">
+                                            {% for file in c.document_path.split(',') %}
+                                            <a href="/static/uploads/{{ file.strip() }}" target="_blank">Document {{ loop.index }}</a>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                        
+                                    <div class="dropdown-container" style="position: relative; width: 120px;">
+                                        <button onclick="toggleDropdown('drop-user-{{ c.id }}')"
+                                            style="background: #4CAF50; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; width: 100%; display: flex; align-items: center; justify-content: center; gap: 4px;">
+                                            📥 Download
+                                        </button>
+                                        <div id="drop-user-{{ c.id }}" class="dropdown-content">
+                                            {% for file in c.document_path.split(',') %}
+                                            <a href="/static/uploads/{{ file.strip() }}" download>File {{ loop.index }}</a>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                        
+                                </div>
+                                {% else %}
+                                <span style="color: #999; font-size: 12px; font-style: italic;">No Doc</span>
+                                {% endif %}
+                        
+                                <button type="button" onclick="openReuploadModal('{{ c.id }}')"
+                                    style="background: #d4af37; color: white; border: none; padding: 5px 10px; width: 120px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold;">
+                                    🔄 Re-upload
+                                </button>
+                            </div>
+                        </td>
+
+                        <td>{{ c.remark if c.remark else "No remark yet" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <button id="msg-admin-btn" onclick="openChat('{{ admin_id or 1 }}')"
+        style="position: fixed; bottom: 30px; right: 30px; z-index: 999; background: #d4af37; color: white; border: none; padding: 15px 25px; border-radius: 50px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 10px;">
+        <span id="unread-count" class="notification-badge">0</span>
+        <span>💬</span> Message Admin
+    </button>
+
+    <div id="chatModal">
+        <div class="chat-container">
+            <div
+                style="background:#d4af37; color:white; padding:15px; display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0; font-size: 16px;">Chat with Admin</h3>
+                <span onclick="closeChat()" style="cursor:pointer; font-size:24px;">&times;</span>
+            </div>
+            <div id="chat-box"></div>
+            <div style="padding:15px; border-top:1px solid #eee; display:flex; gap:5px;">
+                <input type="text" id="chat-input" placeholder="Type your message..."
+                    style="flex:1; padding:8px; border:1px solid #ddd; border-radius:5px; outline: none;">
+                <button id="send-btn"
+                    style="background:#d4af37; color:white; border:none; padding:8px 15px; border-radius:5px; cursor:pointer;">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="reuploadModal"
+        style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.6); align-items:center; justify-content:center;">
+        <div
+            style="background:white; width:350px; padding:25px; border-radius:12px; text-align:center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+            <h3 style="margin-top:0; color:#1e293b;">Re-upload Document</h3>
+            <p style="color:#64748b; font-size:13px;">Select files to replace the current document.</p>
+            <form id="reuploadForm" method="POST" enctype="multipart/form-data">
+                <input type="file" name="document" multiple required
+                    style="margin: 20px 0; font-size: 13px; width:100%;">
+                <div style="display:flex; gap:10px; justify-content:center;">
+                    <button type="button" onclick="closeReuploadModal()"
+                        style="background:#f1f5f9; border:none; padding:10px 20px; border-radius:6px; cursor:pointer;">Cancel</button>
+                    <button type="submit"
+                        style="background:#d4af37; color:white; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-weight:bold;">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- <script>
+        // Toggle Download Dropdown
+        function toggleDropdown(id) {
+            // Close other open dropdowns
+            var dropdowns = document.getElementsByClassName("dropdown-content");
+            for (var i = 0; i < dropdowns.length; i++) {
+                if (dropdowns[i].id !== id) dropdowns[i].classList.remove('show');
+            }
+            document.getElementById(id).classList.toggle("show");
+        }
+
+        // Close dropdown if user clicks outside
+        window.onclick = function(event) {
+            if (!event.target.matches('.download-dropdown button')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    dropdowns[i].classList.remove('show');
+                }
+            }
+            // Existing modal closing logic
+            const modal = document.getElementById('reuploadModal');
+            if (event.target == modal) closeReuploadModal();
+        }
+
+        // Rest of your Chat and Re-upload scripts...
+        let chatTimer = null;
+        const myUserId = parseInt(document.getElementById('session_user_id').value) || 0;
+
+        function openChat(receiverId) {
+            document.getElementById("chatModal").style.display = "block";
+            document.getElementById("send-btn").onclick = () => sendMessage(receiverId);
+            loadMessages(receiverId);
+            if (chatTimer) clearInterval(chatTimer);
+            chatTimer = setInterval(() => loadMessages(receiverId), 2500);
+        }
+
+        function closeChat() {
+            document.getElementById("chatModal").style.display = "none";
+            clearInterval(chatTimer);
+        }
+
+        function loadMessages(otherId) {
+            fetch(`/get_messages/${otherId}`)
+                .then(res => res.json())
+                .then(data => {
+                    const box = document.getElementById("chat-box");
+                    box.innerHTML = data.map(m => `
+                    <div class="msg ${m.sender_id == myUserId ? 'msg-me' : 'msg-them'}">
+                        ${m.content}
+                    </div>
+                `).join('');
+                    box.scrollTop = box.scrollHeight;
+                })
+                .catch(err => console.error("Error loading messages:", err));
+        }
+
+        function sendMessage(receiverId) {
+            const input = document.getElementById("chat-input");
+            if (!input.value.trim()) return;
+            fetch('/send_message', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ receiver_id: receiverId, content: input.value })
+            })
+            .then(() => {
+                input.value = '';
+                loadMessages(receiverId);
+            });
+        }
+
+        function openReuploadModal(claimId) {
+            const form = document.getElementById('reuploadForm');
+            form.action = '/reupload-document/' + claimId;
+            document.getElementById('reuploadModal').style.display = 'flex';
+        }
+
+        function closeReuploadModal() {
+            document.getElementById('reuploadModal').style.display = 'none';
+        }
+
+        function updateNotificationBadge() {
+    fetch('/check_unread')
+        .then(res => res.json())
+        .then(data => {
+            const badge = document.getElementById('unread-count');
+            if (data.unread_count > 0) {
+                badge.innerText = data.unread_count;
+                badge.style.display = 'block';
+            } else {
+                badge.style.display = 'none';
+            }
+        });
+}
+
+// Check every 5 seconds
+setInterval(updateNotificationBadge, 5000);
+updateNotificationBadge(); // Initial check on load
+
+// Update your existing openChat function to mark messages as read
+const originalOpenChat = openChat;
+openChat = function(receiverId) {
+    fetch(`/mark_read/${receiverId}`, { method: 'POST' })
+        .then(() => updateNotificationBadge());
+    originalOpenChat(receiverId);
+}
+    </script> -->
+
+
+    <!-- <script>
+    let chatTimer = null;
+const myUserId = parseInt(document.getElementById('session_user_id').value) || 0;
+
+// 1. Updated openChat Function
+function openChat(receiverId) {
+    // Show the modal
+    document.getElementById("chatModal").style.display = "block";
+    
+    // Set the send button action
+    document.getElementById("send-btn").onclick = () => sendMessage(receiverId);
+    
+    // Tell the server we read the messages
+    fetch(`/mark_read/${receiverId}`, { method: 'POST' })
+        .then(() => updateNotificationBadge()); // Clear the badge immediately
+
+    // Load messages and start the timer
+    loadMessages(receiverId);
+    if (chatTimer) clearInterval(chatTimer);
+    chatTimer = setInterval(() => loadMessages(receiverId), 2500);
+}
+
+// 2. Notification Badge Logic
+function updateNotificationBadge() {
+    fetch('/check_unread')
+        .then(res => res.json())
+        .then(data => {
+            const badge = document.getElementById('unread-count');
+            if (data.unread_count > 0) {
+                badge.innerText = data.unread_count;
+                badge.style.display = 'block';
+            } else {
+                badge.style.display = 'none';
+            }
+        })
+        .catch(err => console.log("Check unread error:", err));
+}
+
+// Check for new messages every 5 seconds even if chat is closed
+setInterval(updateNotificationBadge, 5000);
+updateNotificationBadge(); 
+
+// 3. Keep your existing loadMessages and sendMessage functions below...
+function loadMessages(otherId) {
+    fetch(`/get_messages/${otherId}`)
+        .then(res => res.json())
+        .then(data => {
+            const box = document.getElementById("chat-box");
+            box.innerHTML = data.map(m => `
+                <div class="msg ${m.sender_id == myUserId ? 'msg-me' : 'msg-them'}">
+                    ${m.content}
+                </div>
+            `).join('');
+            box.scrollTop = box.scrollHeight;
+        });
+}
+
+function sendMessage(receiverId) {
+    const input = document.getElementById("chat-input");
+    if (!input.value.trim()) return;
+    fetch('/send_message', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ receiver_id: receiverId, content: input.value })
+    })
+    .then(() => {
+        input.value = '';
+        loadMessages(receiverId);
+    });
+}
+
+function closeChat() {
+    document.getElementById("chatModal").style.display = "none";
+    clearInterval(chatTimer);
+}
+</script> -->
+
+    <script>
+        // 1. Toggle Download Dropdown
+        function toggleDropdown(id) {
+            // Close all other dropdowns first
+            var dropdowns = document.getElementsByClassName("dropdown-content");
+            for (var i = 0; i < dropdowns.length; i++) {
+                if (dropdowns[i].id !== id) dropdowns[i].classList.remove('show');
+            }
+            // Toggle the clicked one
+            document.getElementById(id).classList.toggle("show");
+        }
+
+        // 2. Re-upload Modal Logic
+        function openReuploadModal(claimId) {
+            const form = document.getElementById('reuploadForm');
+            form.action = '/reupload-document/' + claimId;
+            document.getElementById('reuploadModal').style.display = 'flex';
+        }
+
+        function closeReuploadModal() {
+            document.getElementById('reuploadModal').style.display = 'none';
+        }
+
+        // 3. Close stuff when clicking outside
+        window.onclick = function (event) {
+            // Close dropdowns
+            if (!event.target.matches('.download-dropdown button')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    dropdowns[i].classList.remove('show');
+                }
+            }
+            // Close Re-upload modal
+            const reuploadModal = document.getElementById('reuploadModal');
+            if (event.target == reuploadModal) closeReuploadModal();
+
+            // Close Chat modal
+            const chatModal = document.getElementById('chatModal');
+            if (event.target == chatModal) closeChat();
+        }
+
+        // 4. Chat Logic
+        let chatTimer = null;
+        const myUserId = parseInt(document.getElementById('session_user_id').value) || 0;
+
+        function openChat(receiverId) {
+            document.getElementById("chatModal").style.display = "block";
+            document.getElementById("send-btn").onclick = () => sendMessage(receiverId);
+            fetch(`/mark_read/${receiverId}`, { method: 'POST' }).then(() => updateNotificationBadge());
+            loadMessages(receiverId);
+            if (chatTimer) clearInterval(chatTimer);
+            chatTimer = setInterval(() => loadMessages(receiverId), 2500);
+        }
+
+        function closeChat() {
+            document.getElementById("chatModal").style.display = "none";
+            clearInterval(chatTimer);
+        }
+
+        function loadMessages(otherId) {
+            fetch(`/get_messages/${otherId}`)
+                .then(res => res.json())
+                .then(data => {
+                    const box = document.getElementById("chat-box");
+                    box.innerHTML = data.map(m => `
+                    <div class="msg ${m.sender_id == myUserId ? 'msg-me' : 'msg-them'}">
+                        ${m.content}
+                    </div>
+                `).join('');
+                    box.scrollTop = box.scrollHeight;
+                });
+        }
+
+        function sendMessage(receiverId) {
+            const input = document.getElementById("chat-input");
+            if (!input.value.trim()) return;
+            fetch('/send_message', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ receiver_id: receiverId, content: input.value })
+            }).then(() => {
+                input.value = '';
+                loadMessages(receiverId);
+            });
+        }
+
+        function updateNotificationBadge() {
+            fetch('/check_unread')
+                .then(res => res.json())
+                .then(data => {
+                    const badge = document.getElementById('unread-count');
+                    if (data.unread_count > 0) {
+                        badge.innerText = data.unread_count;
+                        badge.style.display = 'block';
+                    } else {
+                        badge.style.display = 'none';
+                    }
+                });
+        }
+
+        setInterval(updateNotificationBadge, 5000);
+        updateNotificationBadge();
+
+        function toggleDropdown(id) {
+            // Close all other open dropdowns
+            var dropdowns = document.getElementsByClassName("dropdown-content");
+            for (var i = 0; i < dropdowns.length; i++) {
+                if (dropdowns[i].id !== id) {
+                    dropdowns[i].classList.remove('show');
+                }
+            }
+            // Toggle the clicked one
+            document.getElementById(id).classList.toggle("show");
+        }
+
+        // Close dropdowns if the user clicks anywhere else on the page
+        window.onclick = function (event) {
+            if (!event.target.matches('button')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    dropdowns[i].classList.remove('show');
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediClaim - Claim Details</title>
+    <link rel="stylesheet" href="/static/css/AccountDashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="account-layout-container">
+
+        <aside class="account-sidebar">
+
+            <div class="sidebar-brand-section">
+                <div class="brand-icon-wrapper">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="brand-details">
+                    <h2>MediClaim</h2>
+                    <p>Account Module</p>
+                </div>
+            </div>
+
+            <div class="sidebar-scroll-menu">
+                <div class="sidebar-section-title">Main</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-dashboard" class="sidebar-menu-item">
+                            <i class="fas fa-sliders-h sidebar-menu-icon"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-section-title">Payments</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-dashboard" class="sidebar-menu-item">
+                            <i class="fas fa-wallet sidebar-menu-icon"></i>
+                            <span>Payment Queue</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/account-all-payments" class="sidebar-menu-item">
+                            <i class="fas fa-check sidebar-menu-icon"></i>
+                            <span>All Payments</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-section-title">Claims</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-approved-claims" class="sidebar-menu-item">
+                            <i class="fas fa-check-double sidebar-menu-icon"></i>
+                            <span>Approved Claims</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/account-all-claims" class="sidebar-menu-item">
+                            <i class="fas fa-info-circle sidebar-menu-icon"></i>
+                            <span>All Claims</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-section-title">Reports</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-payment-reports" class="sidebar-menu-item">
+                            <i class="fas fa-chart-bar sidebar-menu-icon"></i>
+                            <span>Payment Reports</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-section-title">Configuration</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a class="sidebar-menu-item" href="/account-policies">
+                            <i class="fas fa-sliders-h sidebar-menu-icon"></i>
+                            <span>Policy & Limits</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <a href="/" class="logout-btn">Logout</a>
+        </aside>
+
+        <main class="account-main-panel">
+
+            <header class="account-header">
+                <div class="header-greeting">
+                    <h1>Claim Details</h1>
+                    <p>Welcome, {{ name }}</p>
+                </div>
+
+                <div class="header-controls">
+                    <a href="/account-all-claims" class="btn-back-to-dashboard">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </a>
+                </div>
+            </header>
+
+            <section class="dashboard-content-columns">
+                <div class="left-panel-tables-stack">
+
+                    <div class="dashboard-content-card">
+                        <div class="card-header-bar">
+                            <div class="gold-line"></div>
+                            <h2>Claim Information</h2>
+                        </div>
+                        <div class="claim-details-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">Claim ID:</span>
+                                <span class="detail-value">CLM-{{ claim.id }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Claim Type:</span>
+                                <span class="detail-value">{{ claim.claim_type }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Amount:</span>
+                                <span class="detail-value amount-highlight">₹{{ "{:,.2f}".format(claim.amount) }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Status:</span>
+                                <span class="tag {{ claim.status|lower }}">{{ claim.status }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Submitted Date:</span>
+                                <span class="detail-value">{{ claim.created_at.strftime('%b %d, %Y %H:%M') if claim.created_at else 'N/A' }}</span>
+                            </div>
+                            {% if claim.account_action %}
+                            <div class="detail-item">
+                                <span class="detail-label">Account Action:</span>
+                                <span class="tag account-action-{{ claim.account_action|lower }}" style="font-weight: bold;">{{ claim.account_action }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="dashboard-content-card">
+                        <div class="card-header-bar">
+                            <div class="gold-line"></div>
+                            <h2>Employee Information</h2>
+                        </div>
+                        <div class="claim-details-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">Employee Name:</span>
+                                <span class="detail-value">{{ claim.employee_name }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Email:</span>
+                                <span class="detail-value">{{ claim.employee_email }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-content-card">
+                        <div class="card-header-bar">
+                            <div class="gold-line"></div>
+                            <h2>Hospital Information</h2>
+                        </div>
+                        <div class="claim-details-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">Hospital Name:</span>
+                                <span class="detail-value">{{ claim.hospital or 'N/A' }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-content-card">
+                        <div class="card-header-bar">
+                            <div class="gold-line"></div>
+                            <h2>Description</h2>
+                        </div>
+                        <div class="description-content">
+                            {{ claim.description or 'No description provided.' }}
+                        </div>
+                    </div>
+
+                    {% if claim.document_path %}
+                    <div class="dashboard-content-card">
+                        <div class="card-header-bar">
+                            <div class="gold-line"></div>
+                            <h2>Documents</h2>
+                        </div>
+                        <div class="documents-list">
+                            {% for file in claim.document_path.split(',') %}
+                            <a href="/static/uploads/{{ file.strip() }}" target="_blank" class="document-link">
+                                <i class="fas fa-file-pdf"></i> Document {{ loop.index }}
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if payment %}
+                    <div class="dashboard-content-card">
+                        <div class="card-header-bar">
+                            <div class="gold-line"></div>
+                            <h2>Payment Details</h2>
+                        </div>
+                        <div class="claim-details-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">Payment ID:</span>
+                                <span class="detail-value">#{{ payment.id }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Action:</span>
+                                <span class="tag account-action-{{ payment.action|lower }}" style="font-weight: bold;">{{ payment.action }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Amount:</span>
+                                <span class="detail-value">₹{{ "{:,.2f}".format(payment.amount) }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Action Date:</span>
+                                <span class="detail-value">{{ payment.action_date.strftime('%b %d, %Y %H:%M') if payment.action_date else 'N/A' }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if claim.remark %}
+                    <div class="dashboard-content-card">
+                        <div class="card-header-bar">
+                            <div class="gold-line"></div>
+                            <h2>Remarks</h2>
+                        </div>
+                        <div class="description-content">
+                            {{ claim.remark }}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <style>
+        .btn-back-to-dashboard {
+            background-color: var(--gold-primary);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back-to-dashboard:hover {
+            background-color: var(--gold-dark);
+        }
+
+        .claim-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        .amount-highlight {
+            color: #10b981;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .description-content {
+            padding: 20px;
+            color: #334155;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .documents-list {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .document-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            background-color: #f1f5f9;
+            border-radius: 6px;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+
+        .document-link:hover {
+            background-color: #e2e8f0;
+        }
+    </style>
+
+    <script>
+        // Sidebar navigation
+        document.querySelectorAll('.sidebar-menu-item').forEach(item => {
+            item.addEventListener('click', function () {
+                // Remove active class from all items
+                document.querySelectorAll('.sidebar-menu-item').forEach(i => i.classList.remove('active'));
+                // Add active class to clicked item
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+
+</html>

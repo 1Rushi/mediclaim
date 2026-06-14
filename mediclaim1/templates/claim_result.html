@@ -1,0 +1,427 @@
+<!-- <h2>Claim Status Result</h2>
+
+{% if data.status == "SUCCESS" %}
+    <p><b>Claim Number:</b> {{ data.data.claim_number }}</p>
+    <p><b>Policy Number:</b> {{ data.data.policy_number }}</p>
+    <p><b>Status:</b> {{ data.data.status }}</p>
+    <p><b>Approved Amount:</b> {{ data.data.approved_amount }}</p>
+    <p><b>Hospital:</b> {{ data.data.hospital }}</p>
+    <p><b>Last Updated:</b> {{ data.data.last_updated }}</p>
+{% else %}
+    <p style="color:red;">{{ data.message }}</p>
+{% endif %} -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Summary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            
+    border-top: 8px solid #d4af37;
+            transition: transform 0.3s ease;
+        }
+
+    
+        .header {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            padding: 40px 32px;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h2 { margin: 0; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; }
+        .header p { margin: 8px 0 0; opacity: 0.9; font-size: 0.95rem; font-weight: 300; }
+
+        .body { padding: 32px; }
+
+        .item {
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .info-group label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-sub);
+            margin-bottom: 4px;
+        }
+
+        .info-group span {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+      
+        .status-pill {
+            background: #dcfce7;
+            color: #166534;
+            padding: 5px 14px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+      
+        .amount-box {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 24px;
+            border: 1px dashed #e2e8f0;
+        }
+        .amount-box label { font-size: 0.75rem; color: var(--text-sub); display: block; margin-bottom: 4px; }
+        .amount-box div { font-size: 1.8rem; color: var(--accent); font-weight: 800; }
+
+      
+        .btn-container {
+            padding: 0 32px 32px;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 14px;
+            background-color: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .back-btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .back-btn svg {
+            margin-right: 8px;
+            transition: transform 0.2s ease;
+        }
+
+        .back-btn:hover svg {
+            transform: translateX(-4px);
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 16px;
+        }
+
+        .error-card { padding: 40px; text-align: center; }
+        .error-text { color: #ef4444; font-weight: 600; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    {% if data.status == "SUCCESS" %}
+        <div class="header">
+            <h2>Claim Details</h2>
+            <p>Verification successful</p>
+        </div>
+        
+        <div class="body">
+            <div class="amount-box">
+                <label>Total Approved Amount</label>
+                <div>{{ data.data.approved_amount }}</div>
+            </div>
+
+            <div class="item">
+                <div class="info-group">
+                    <label>Claim Number</label>
+                    <span>#{{ data.data.claim_number }}</span>
+                </div>
+                <span class="status-pill">{{ data.data.status }}</span>
+            </div>
+
+            <div class="item">
+                <div class="info-group">
+                    <label>Policy Number</label>
+                    <span>{{ data.data.policy_number }}</span>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="info-group">
+                    <label>Hospital</label>
+                    <span>{{ data.data.hospital }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <a href="/employee-dashboard" class="back-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Return to Dashboard
+            </a>
+            <div class="footer-text">Updated: {{ data.data.last_updated }}</div>
+        </div>
+
+    {% else %}
+        <div class="error-card">
+            <h3 style="color: var(--text-main)">Request Failed</h3>
+            <p class="error-text">{{ data.message }}</p>
+            <div class="btn-container" style="padding: 0;">
+                <a href="/dashboard" class="back-btn">Go Back</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Summary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --aksentt-gold: #d4af37;
+            --aksentt-header-bg: #fdf6e3;
+            --aksentt-text-gold: #b38b00;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 450px;
+            border-radius: 15px; /* Matches dashboard card radius */
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            /* Gold top border like your stats cards */
+            border-top: 6px solid var(--aksentt-gold); 
+        }
+
+        /* Matches the beige/gold header theme */
+        .header {
+            background-color: var(--aksentt-header-bg);
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .header h2 { 
+            margin: 0; 
+            font-size: 1.4rem; 
+            font-weight: 700; 
+            color: var(--aksentt-text-gold); 
+        }
+        
+        .header p { 
+            margin: 5px 0 0; 
+            color: var(--text-sub); 
+            font-size: 0.9rem; 
+        }
+
+        .body { padding: 25px; }
+
+        .item {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        .info-group label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-sub);
+            margin-bottom: 2px;
+        }
+
+        .info-group span {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* Status Pill - Matches your dashboard Approved/Pending colors */
+        .status-pill {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Logic for color matching based on status text */
+        .status-approved { background: #4CAF50; color: white; }
+        .status-pending { background: #ffc107; color: black; }
+        .status-rejected { background: #f44336; color: white; }
+
+        /* Amount Highlight - Matching the "Blue" theme button color */
+        .amount-box {
+            background: #f0f7ff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+            border: 1px solid #dbeafe;
+        }
+        .amount-box label { font-size: 0.8rem; color: #1e40af; font-weight: 600; display: block; margin-bottom: 4px; }
+        .amount-box div { font-size: 2rem; color: #2196F3; font-weight: 800; }
+
+        .btn-container { padding: 0 25px 25px; }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--aksentt-gold); /* Gold button */
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #b38b00;
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            margin-top: 15px;
+        }
+
+        .error-card { padding: 40px; text-align: center; }
+        .error-text { color: #f44336; font-weight: 600; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    {% if data.status == "SUCCESS" %}
+        <div class="header">
+            <h2>Claim Summary</h2>
+            <p>Aksentt Healthcare Portal</p>
+        </div>
+        
+        <div class="body">
+            <div class="amount-box">
+                <label>Approved Amount</label>
+                <div>₹ {{ data.data.approved_amount }}</div>
+            </div>
+
+            <div class="item">
+                <div class="info-group">
+                    <label>Status</label>
+                    <span>Verification Complete</span>
+                </div>
+                <span class="status-pill 
+                    {% if data.data.status|lower == 'approved' %}status-approved
+                    {% elif data.data.status|lower == 'pending' %}status-pending
+                    {% else %}status-rejected{% endif %}">
+                    {{ data.data.status }}
+                </span>
+            </div>
+
+            <div class="item">
+                <div class="info-group">
+                    <label>Claim / Policy Number</label>
+                    <span>#{{ data.data.claim_number }} / {{ data.data.policy_number }}</span>
+                </div>
+            </div>
+
+            <div class="item" style="border-bottom: none;">
+                <div class="info-group">
+                    <label>Hospital Details</label>
+                    <span>{{ data.data.hospital }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <a href="/employee-dashboard" class="back-btn">
+                ← Back to My Dashboard
+            </a>
+            <div class="footer-text">Last Sync: {{ data.data.last_updated }}</div>
+        </div>
+
+    {% else %}
+        <div class="error-card">
+            <div style="font-size: 3rem; margin-bottom: 10px;">⚠️</div>
+            <h3 style="color: var(--text-main); margin: 0;">Request Failed</h3>
+            <p class="error-text">{{ data.message }}</p>
+            <div class="btn-container" style="padding: 0;">
+                <a href="/employee-dashboard" class="back-btn" style="background: #64748b;">Return to Safety</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

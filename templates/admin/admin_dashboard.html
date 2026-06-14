@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        /* Dropdown Styling for Downloads */
+        .download-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 150px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 5000;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 8px 12px;
+            text-decoration: none;
+            display: block;
+            font-size: 12px;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .show {
+            display: block;
+        }
+
+        /* Button consistency */
+        .btn-view-admin {
+            color: #2196F3;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 12px;
+            padding: 4px 8px;
+            border: 1px solid #2196F3;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        #msg-admin-btn {
+            position: relative;
+        }
+
+        /* Required for badge positioning */
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4d4d;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 12px;
+            display: none;
+            /* Hidden by default */
+            border: 2px solid white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div style="text-align:center; margin-bottom:15px;">
+            <img src="/static/images/image (5).png" alt="Logo" style="width:100px;">
+        </div>
+        <ul class="admin_nav">
+            <li><a class="nav-item active" href="#">Dashboard</a></li>
+            <!-- <li><a class="nav-item" href="/finance-dashboard">Finance Overview</a></li> -->
+            <li><a class="nav-item active" href="/admin-policies">Policy cards</a></li>
+            <!-- <li><a class="nav-item active" href="/account-dashboard">Accounts Management</a></li> -->
+        </ul>
+        <a href="/" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1>Admin Dashboard</h1>
+            <p>Overview of all claims</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <div class="status-card card-approved">Approved: {{ approved_count }}</div>
+            <div class="status-card card-pending">Pending: {{ pending_count }}</div>
+            <div class="status-card card-rejected">Rejected: {{ rejected_count }}</div>
+        </div>
+
+        <div class="table-section">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Employee</th>
+                        <th>CLAIM TYPE</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Hospital Name</th>
+                        <th>Document</th>
+                        <th>Action</th>
+                        <th>Msg</th>
+                        <th>Remark</th>
+                        <th>Update</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in claims %}
+                    <tr>
+                        <td>{{ c.id }}</td>
+                        <td>{{ c.name }}</td>
+                        <td>
+                            <a href="javascript:void(0);" onclick="openTypeModal(this)"
+                                data-type="{{ c.claim_type | e }}" data-desc="{{ c.description | e }}"
+                                style="color: #2196F3; font-weight: bold; text-decoration: none;">{{ c.claim_type }}</a>
+                        </td>
+                        <td>{{ c.amount }}</td>
+                        <td><span class="tag {{ c.status.lower() }}">{{ c.status }}</span></td>
+                        <td>{{ c.hospital }}</td>
+
+
+                        <td>
+                            {% if c.document_path %}
+                            <div style="display: flex; flex-direction: column; gap: 5px;">
+
+                                <div class="dropdown-container">
+                                    <button onclick="toggleDropdown('view-drop-{{ c.id }}')"
+                                        style="background: #2196F3; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; width: 100%;">
+                                        👁️ View Documents
+                                    </button>
+                                    <div id="view-drop-{{ c.id }}" class="dropdown-content">
+                                        {% for file in c.document_path.split(',') %}
+                                        <a href="/static/uploads/{{ file.strip() }}" target="_blank">
+                                            Document {{ loop.index }}
+                                        </a>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+                                <div class="dropdown-container">
+                                    <button onclick="toggleDropdown('down-drop-{{ c.id }}')"
+                                        style="background: #4CAF50; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; width: 100%;">
+                                        📥 Download
+                                    </button>
+                                    <div id="down-drop-{{ c.id }}" class="dropdown-content">
+                                        {% for file in c.document_path.split(',') %}
+                                        <a href="/static/uploads/{{ file.strip() }}" download>File {{ loop.index }}</a>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% else %}
+                            -
+                            {% endif %}
+                        </td>
+
+
+                        <td>
+                            <a class="btn approve" href="/update-claim/{{ c.id }}/Approved">Approve</a>
+                            <a class="btn reject" href="/update-claim/{{ c.id }}/Rejected">Reject</a>
+                        </td>
+                        <!-- <td>
+                            <button class="admin-msg-btn" data-id="{{ c.emp_user_id }}"
+                                data-name="{{ c.name }}">💬</button>
+                        </td> -->
+                        <td style="position: relative;">
+                            <button class="admin-msg-btn" data-id="{{ c.emp_user_id }}" data-name="{{ c.name }}">
+                                <span class="admin-badge" id="badge-{{ c.emp_user_id }}"
+                                    style="display:none; position:absolute; top:19px; right:10px; background:red; color:white; border-radius:50%; padding:2px 6px; font-size:10px;">0</span>
+                                💬
+                            </button>
+                        </td>
+                        <td>{{ c.remark if c.remark else "-" }}</td>
+                        <td>
+                            <button class="update-btn" onclick="openRemarkModal(this)" data-claim-id="{{ c.id }}"
+                                data-remark="{{ c.remark or '' }}">Update</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div id="remarkModal"
+            style="display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.6);">
+            <div style="background: white; width: 400px; margin: 10% auto; padding: 25px; border-radius: 10px;">
+                <h3>Update Remark</h3>
+                <form action="/update-remark" method="POST">
+                    <input type="hidden" name="claim_id" id="modal_claim_id">
+                    <textarea name="remark" id="remark_textarea" rows="5" style="width:100%; padding:10px;"></textarea>
+                    <div style="margin-top:15px; text-align:right;">
+                        <button type="button" onclick="closeRemarkModal()">Cancel</button>
+                        <button type="submit"
+                            style="background:#d4af37; color:white; border:none; padding:10px;">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="typeModal"
+            style="display:none; position:fixed; z-index:1001; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.6);">
+            <div style="background: white; width: 450px; margin: 12% auto; padding: 25px; border-radius: 10px;">
+                <h3 id="modal_type_title" style="color:#161616;">Claim Details</h3>
+                <p><strong>Description:</strong></p>
+                <div id="modal_type_desc"
+                    style="background:#f9f9f9; padding:15px; border-radius:5px; border:1px solid #ddd; white-space:pre-wrap;">
+                </div>
+                <div style="margin-top:20px; text-align:right;">
+                    <button onclick="closeTypeModal()"
+                        style="background:#2196F3; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer;">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="chatModal"
+            style="display:none; position:fixed; z-index:1002; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.5);">
+            <div style="background:white; width:350px; margin: 10% auto; border-radius:10px; overflow:hidden;">
+                <div
+                    style="background:#2196F3; color:white; padding:15px; display:flex; justify-content:space-between;">
+                    <h3 id="chat-title" style="margin:0;">Chat</h3>
+                    <span onclick="closeChat()" style="cursor:pointer; font-size:24px;">&times;</span>
+                </div>
+                <div id="chat-box"
+                    style="height:300px; overflow-y:auto; padding:15px; display:flex; flex-direction:column; gap:5px;">
+                </div>
+                <div style="padding:15px; display:flex; gap:5px;">
+                    <input type="text" id="chat-input" style="flex:1; padding:8px;">
+                    <button id="send-btn"
+                        style="background:#2196F3; color:white; border:none; padding:8px 12px;">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOWNLOAD DROPDOWN LOGIC
+        function toggleDownload(id) {
+            var dropdowns = document.getElementsByClassName("dropdown-content");
+            for (var i = 0; i < dropdowns.length; i++) {
+                if (dropdowns[i].id !== id) dropdowns[i].classList.remove('show');
+            }
+            document.getElementById(id).classList.toggle("show");
+        }
+
+        // Close dropdown if user clicks outside
+        window.onclick = function (event) {
+            if (!event.target.matches('.download-dropdown button')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    dropdowns[i].classList.remove('show');
+                }
+            }
+            // Existing modal logic
+            if (event.target == document.getElementById('remarkModal')) closeRemarkModal();
+            if (event.target == document.getElementById('typeModal')) closeTypeModal();
+            if (event.target == document.getElementById('chatModal')) closeChat();
+        }
+
+        // Remark Modal Logic
+        function openRemarkModal(btn) {
+            document.getElementById('modal_claim_id').value = btn.getAttribute('data-claim-id');
+            document.getElementById('remark_textarea').value = btn.getAttribute('data-remark') || "";
+            document.getElementById('remarkModal').style.display = 'block';
+        }
+        function closeRemarkModal() { document.getElementById('remarkModal').style.display = 'none'; }
+
+        // Type Detail Modal Logic
+        function openTypeModal(btn) {
+            document.getElementById('modal_type_title').innerText = btn.getAttribute('data-type');
+            document.getElementById('modal_type_desc').innerText = btn.getAttribute('data-desc') || "No description.";
+            document.getElementById('typeModal').style.display = 'block';
+        }
+        function closeTypeModal() { document.getElementById('typeModal').style.display = 'none'; }
+
+        // Chat Logic
+        let chatTimer = null;
+        const myUserId = parseInt("{{ session.get('user_id', 0) }}");
+
+        document.addEventListener('click', function (e) {
+            if (e.target && e.target.classList.contains('admin-msg-btn')) {
+                const id = e.target.getAttribute('data-id');
+                const name = e.target.getAttribute('data-name');
+                document.getElementById("chatModal").style.display = "block";
+                document.getElementById("chat-title").innerText = "Chat with " + name;
+                document.getElementById("send-btn").onclick = () => sendMessage(id);
+                loadMessages(id);
+                if (chatTimer) clearInterval(chatTimer);
+                chatTimer = setInterval(() => loadMessages(id), 2500);
+            }
+        });
+        function closeChat() { document.getElementById("chatModal").style.display = "none"; clearInterval(chatTimer); }
+
+        function loadMessages(otherId) {
+            fetch(`/get_messages/${otherId}`).then(res => res.json()).then(data => {
+                const box = document.getElementById("chat-box");
+                box.innerHTML = data.map(m => `
+                    <div style="align-self: ${m.sender_id == myUserId ? 'flex-end' : 'flex-start'};
+                                background: ${m.sender_id == myUserId ? '#2196F3' : '#ddd'};
+                                color: ${m.sender_id == myUserId ? 'white' : 'black'};
+                                padding: 8px 12px; border-radius: 10px; margin: 2px 0; max-width: 80%;">
+                        ${m.content}
+                    </div>`).join('');
+                box.scrollTop = box.scrollHeight;
+            });
+        }
+        function sendMessage(receiverId) {
+            const input = document.getElementById("chat-input");
+            if (!input.value.trim()) return;
+            fetch('/send_message', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ receiver_id: receiverId, content: input.value })
+            }).then(() => { input.value = ''; loadMessages(receiverId); });
+        }
+
+
+
+        function updateAdminBadges() {
+            fetch('/check_unread_all') // We will create this route in app.py next
+                .then(res => res.json())
+                .then(data => {
+                    // data will be an array of sender_ids who sent unread msgs
+                    // Example: [4, 7, 12]
+
+                    // First, hide all badges
+                    document.querySelectorAll('.admin-badge').forEach(b => b.style.display = 'none');
+
+                    // Then, show badges for employees who actually sent messages
+                    data.forEach(senderId => {
+                        const badge = document.getElementById(`badge-${senderId}`);
+                        if (badge) {
+                            badge.style.display = 'block';
+                            badge.innerText = "!"; // Or count if you prefer
+                        }
+                    });
+                });
+        }
+
+        // Check for new messages every 5 seconds
+        setInterval(updateAdminBadges, 5000);
+        updateAdminBadges();
+
+
+        document.addEventListener('click', function (e) {
+            if (e.target && (e.target.classList.contains('admin-msg-btn') || e.target.parentElement.classList.contains('admin-msg-btn'))) {
+                const btn = e.target.classList.contains('admin-msg-btn') ? e.target : e.target.parentElement;
+                const id = btn.getAttribute('data-id');
+                const name = btn.getAttribute('data-name');
+
+                // Clear badge locally
+                const badge = document.getElementById(`badge-${id}`);
+                if (badge) badge.style.display = 'none';
+
+                // Mark as read in Database
+                fetch(`/mark_read/${id}`, { method: 'POST' });
+
+                document.getElementById("chatModal").style.display = "block";
+                document.getElementById("chat-title").innerText = "Chat with " + name;
+                document.getElementById("send-btn").onclick = () => sendMessage(id);
+
+                loadMessages(id);
+                if (chatTimer) clearInterval(chatTimer);
+                chatTimer = setInterval(() => loadMessages(id), 2500);
+            }
+        });
+
+        function toggleDropdown(id) {
+            // Close all other dropdowns first
+            var dropdowns = document.getElementsByClassName("dropdown-content");
+            for (var i = 0; i < dropdowns.length; i++) {
+                if (dropdowns[i].id !== id) dropdowns[i].classList.remove('show');
+            }
+            // Toggle the clicked one
+            document.getElementById(id).classList.toggle("show");
+        }
+
+        // Close if clicking outside
+        window.onclick = function (event) {
+            if (!event.target.matches('button')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    dropdowns[i].classList.remove('show');
+                }
+            }
+        }
+
+    </script>
+</body>
+
+</html>

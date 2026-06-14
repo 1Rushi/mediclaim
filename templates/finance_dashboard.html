@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Finance Control Panel</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+     <link rel="stylesheet" href="/static/css/AccountDashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --finance-primary: #0f172a;
+            --finance-accent: #10b981; /* Emerald Green */
+            --finance-warning: #f59e0b; /* Amber */
+        }
+
+        .finance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card-pro {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border-left: 6px solid var(--finance-primary);
+        }
+
+        .stat-card-pro h3 { color: #64748b; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 10px; }
+        .stat-card-pro .value { font-size: 2rem; font-weight: 800; color: var(--finance-primary); }
+        .stat-card-pro.payout { border-left-color: var(--finance-accent); }
+        .stat-card-pro.liability { border-left-color: var(--finance-warning); }
+
+        .finance-table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .finance-table-container h2 { margin-bottom: 20px; color: #1e293b; font-size: 1.25rem; }
+
+        .amt-tag {
+            font-weight: bold;
+            color: var(--finance-accent);
+        }
+
+        .sidebar-finance {
+            background: var(--finance-primary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- <div class="sidebar sidebar-finance">
+        <div style="text-align:center; margin-bottom:30px;">
+            <h2 style="color: var(--finance-accent);">FINANCE</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a class="nav-item active" href="/finance-dashboard">Financial Overview</a></li>
+            <li><a class="nav-item" href="/admin-dashboard">Manage Claims</a></li>
+            
+        </ul>
+        <a href="/" class="logout-btn">Logout</a>
+    </div> -->
+
+
+     <aside class="account-sidebar">
+
+            <div class="sidebar-brand-section">
+                <div class="brand-icon-wrapper">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="brand-details">
+                    <h2>MediClaim</h2>
+                    <p>Account Module</p>
+                </div>
+            </div>
+
+            <div class="sidebar-scroll-menu">
+                <div class="sidebar-section-title">Main</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-dashboard" class="sidebar-menu-item">
+                            <i class="fas fa-sliders-h sidebar-menu-icon"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-section-title">Payments</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-dashboard" class="sidebar-menu-item">
+                            <i class="fas fa-wallet sidebar-menu-icon"></i>
+                            <span>Payment Queue</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/account-all-payments" class="sidebar-menu-item active">
+                            <i class="fas fa-check sidebar-menu-icon"></i>
+                            <span>All Payments</span>
+                        </a>
+                    </li>
+                    
+                </ul>
+
+                <div class="sidebar-section-title">Claims</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-approved-claims" class="sidebar-menu-item">
+                            <i class="fas fa-check-double sidebar-menu-icon"></i>
+                            <span>Approved Claims</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/account-all-claims" class="sidebar-menu-item">
+                            <i class="fas fa-info-circle sidebar-menu-icon"></i>
+                            <span>All Claims</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-section-title">Reports</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-payment-reports" class="sidebar-menu-item active">
+                            <i class="fas fa-chart-bar sidebar-menu-icon"></i>
+                            <span>Monthly Summary</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/finance-dashboard" class="sidebar-menu-item">
+                            <i class="fas fa-file-invoice-dollar sidebar-menu-icon"></i>
+                            <span>Payment Reports</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-section-title">Configuration</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a class="sidebar-menu-item" href="/account-policies">
+                            <i class="fas fa-sliders-h sidebar-menu-icon"></i>
+                            <span>Policy & Limits</span>
+                        </a>
+                    </li>
+                   
+                </ul>
+            </div>
+
+            <a href="/" class="logout-btn">Logout</a>
+        </aside>
+
+
+    <div class="main-content">
+        <header style="margin-bottom: 40px;">
+            <h1>Finance Executive Dashboard</h1>
+            <p>Real-time monitoring of company expenditure and liabilities.</p>
+        </header>
+
+        <div class="finance-grid">
+            <div class="stat-card-pro payout">
+                <h3>Total Approved Payout</h3>
+                <div class="value">₹{{ "{:,.2f}".format(total_payout) }}</div>
+            </div>
+            
+            <div class="stat-card-pro liability">
+                <h3>Pending Liability</h3>
+                <div class="value">₹{{ "{:,.2f}".format(pending_liability) }}</div>
+            </div>
+
+            <div class="stat-card-pro">
+                <h3>Claims This Month</h3>
+                <div class="value">{{ monthly_count }}</div>
+            </div>
+        </div>
+
+        <div class="finance-table-container">
+            <h2>Top Approved Claims (by Amount)</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 2px solid #f1f5f9;">
+                        <th style="padding: 15px;">Employee</th>
+                        <th style="padding: 15px;">Claim Type</th>
+                        <th style="padding: 15px;">Date</th>
+                        <th style="padding: 15px;">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in top_claims %}
+                    <tr style="border-bottom: 1px solid #f8fafc;">
+                        <td style="padding: 15px;">{{ c.name }}</td>
+                        <td style="padding: 15px;">{{ c.claim_type }}</td>
+                        <td style="padding: 15px;">{{ c.created_at.strftime('%Y-%m-%d') if c.created_at else '-' }}</td>
+                        <td style="padding: 15px;" class="amt-tag">₹{{ "{:,.2f}".format(c.amount) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top: 30px; text-align: right;">
+            <button onclick="window.print()" style="background: var(--finance-primary); color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: bold;">
+                🖨️ Export Financial Report
+            </button>
+        </div>
+    </div>
+</body>
+</html>

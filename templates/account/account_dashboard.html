@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediClaim - Account Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/AccountDashboard.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+
+
+<body>
+
+
+
+    <div class="account-layout-container">
+
+
+
+        <aside class="account-sidebar">
+
+            <div class="sidebar-brand-section">
+                <div class="brand-icon-wrapper">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="brand-details">
+                    <h2>MediClaim</h2>
+                    <p>Account Module</p>
+                </div>
+            </div>
+
+            <div class="sidebar-scroll-menu">
+                <div class="sidebar-section-title">Main</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-dashboard" class="sidebar-menu-item">
+                            <i class="fas fa-sliders-h sidebar-menu-icon"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-section-title">Payments</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-dashboard" class="sidebar-menu-item">
+                            <i class="fas fa-wallet sidebar-menu-icon"></i>
+                            <span>Payment Queue</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/account-all-payments" class="sidebar-menu-item active">
+                            <i class="fas fa-check sidebar-menu-icon"></i>
+                            <span>All Payments</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+                <div class="sidebar-section-title">Claims</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-approved-claims" class="sidebar-menu-item">
+                            <i class="fas fa-check-double sidebar-menu-icon"></i>
+                            <span>Approved Claims</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/account-all-claims" class="sidebar-menu-item">
+                            <i class="fas fa-info-circle sidebar-menu-icon"></i>
+                            <span>All Claims</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-section-title">Reports</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-payment-reports" class="sidebar-menu-item active">
+                            <i class="fas fa-chart-bar sidebar-menu-icon"></i>
+                            <span>Monthly Summary</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/finance-dashboard" class="sidebar-menu-item">
+                            <i class="fas fa-file-invoice-dollar sidebar-menu-icon"></i>
+                            <span>Payment Reports</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-section-title">Configuration</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a class="sidebar-menu-item" href="/account-policies">
+                            <i class="fas fa-sliders-h sidebar-menu-icon"></i>
+                            <span>Policy & Limits</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+            <a href="/" class="logout-btn">Logout</a>
+        </aside>
+
+
+
+        <main class="account-main-panel">
+
+
+
+            <header class="account-header">
+
+                <div class="header-greeting">
+
+                    <h1>Account Manager</h1>
+
+                    <p>Welcome, {{ name }}</p>
+
+                </div>
+
+
+
+
+
+            </header>
+
+
+
+            <section class="stats-cards-grid">
+
+                <div class="stats-card-premium card-blue">
+
+                    <div class="stats-sparkline-area">
+
+                        <svg viewBox="0 0 60 40" width="100%" height="100%">
+
+                            <rect x="5" y="25" width="6" height="15" rx="2" fill="#3b82f6" opacity="0.2" />
+
+                            <rect x="15" y="20" width="6" height="20" rx="2" fill="#3b82f6" opacity="0.3" />
+
+                            <rect x="25" y="15" width="6" height="25" rx="2" fill="#3b82f6" opacity="0.4" />
+
+                            <rect x="35" y="28" width="6" height="12" rx="2" fill="#3b82f6" opacity="0.5" />
+
+                            <rect x="45" y="8" width="6" height="32" rx="2" fill="#3b82f6" opacity="0.8" />
+
+                        </svg>
+
+                    </div>
+
+                    <div class="stats-card-header-row">
+
+                        <div class="stats-card-icon-container"><i class="fas fa-wallet"></i></div>
+
+                    </div>
+
+                    <div class="stats-card-label">Pending Payments</div>
+
+                    <div class="stats-card-value-display">
+
+                        <span class="stats-numeric-count">{{ pending_count }}</span>
+
+                        <div class="stats-amount-group">
+
+                            <span class="stats-amount-display">₹{{ "{:,.2f}".format(pending_amount) }}</span>
+
+                            <span class="stats-amount-label">Total Amount</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stats-card-premium card-green">
+
+                    <div class="stats-sparkline-area">
+
+                        <svg viewBox="0 0 60 40" width="100%" height="100%">
+
+                            <rect x="5" y="30" width="6" height="10" rx="2" fill="#10b981" opacity="0.2" />
+
+                            <rect x="15" y="22" width="6" height="18" rx="2" fill="#10b981" opacity="0.4" />
+
+                            <rect x="25" y="15" width="6" height="25" rx="2" fill="#10b981" opacity="0.6" />
+
+                            <rect x="35" y="18" width="6" height="22" rx="2" fill="#10b981" opacity="0.8" />
+
+                            <rect x="45" y="5" width="6" height="35" rx="2" fill="#10b981" opacity="1.0" />
+
+                        </svg>
+
+                    </div>
+
+                    <div class="stats-card-header-row">
+
+                        <div class="stats-card-icon-container"><i class="fas fa-check"></i></div>
+
+                    </div>
+
+                    <div class="stats-card-label">Paid This Month</div>
+
+                    <div class="stats-card-value-display">
+
+                        <span class="stats-numeric-count">{{ approved_count }}</span>
+
+                        <div class="stats-amount-group">
+
+                            <span class="stats-amount-display">₹{{ "{:,.2f}".format(total_amount) }}</span>
+
+                            <span class="stats-amount-label">Total Amount</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stats-card-premium card-purple">
+
+                    <div class="stats-sparkline-area">
+
+                        <svg viewBox="0 0 60 40" width="100%" height="100%">
+
+                            <rect x="5" y="25" width="6" height="15" rx="2" fill="#8b5cf6" opacity="0.2" />
+
+                            <rect x="15" y="15" width="6" height="25" rx="2" fill="#8b5cf6" opacity="0.4" />
+
+                            <rect x="25" y="28" width="6" height="12" rx="2" fill="#8b5cf6" opacity="0.5" />
+
+                            <rect x="35" y="10" width="6" height="30" rx="2" fill="#8b5cf6" opacity="0.7" />
+
+                            <rect x="45" y="6" width="6" height="34" rx="2" fill="#8b5cf6" opacity="0.9" />
+
+                        </svg>
+
+                    </div>
+
+                    <div class="stats-card-header-row">
+
+                        <div class="stats-card-icon-container"><i class="fas fa-file-alt"></i></div>
+
+                    </div>
+
+                    <div class="stats-card-label">Total Claims</div>
+
+                    <div class="stats-card-value-display">
+
+                        <span class="stats-numeric-count">{{ approved_count + pending_count }}</span>
+
+                        <div class="stats-amount-group">
+
+                            <span class="stats-amount-display">₹{{ "{:,.2f}".format(total_amount + pending_amount)
+
+                                }}</span>
+
+                            <span class="stats-amount-label">Total Amount</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stats-card-premium card-orange">
+
+                    <div class="stats-sparkline-area">
+
+                        <svg viewBox="0 0 60 40" width="100%" height="100%">
+
+                            <rect x="5" y="15" width="6" height="25" rx="2" fill="#f59e0b" opacity="0.2" />
+
+                            <rect x="15" y="25" width="6" height="15" rx="2" fill="#f59e0b" opacity="0.4" />
+
+                            <rect x="20" y="20" width="6" height="20" rx="2" fill="#f59e0b" opacity="0.6" />
+
+                            <rect x="35" y="12" width="6" height="28" rx="2" fill="#f59e0b" opacity="0.8" />
+
+                            <rect x="45" y="8" width="6" height="32" rx="2" fill="#f59e0b" opacity="1.0" />
+
+                        </svg>
+
+                    </div>
+
+                    <div class="stats-card-header-row">
+
+                        <div class="stats-card-icon-container"><i class="fas fa-pause"></i></div>
+
+                    </div>
+
+                    <div class="stats-card-label">On Hold</div>
+
+                    <div class="stats-card-value-display">
+
+                        <span class="stats-numeric-count">{{ hold_count }}</span>
+
+                        <div class="stats-amount-group">
+
+                            <span class="stats-amount-display">₹{{ "{:,.2f}".format(hold_amount) }}</span>
+
+                            <span class="stats-amount-label">Total Amount</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <section class="dashboard-content-columns">
+
+                <div class="left-panel-tables-stack">
+
+
+
+                    <div class="dashboard-content-card" id="payment-queue">
+
+                        <div class="card-header-bar">
+
+                            <h2>Payment Queue (Pending)</h2>
+
+                            <button class="btn-view-all">View All</button>
+
+                        </div>
+
+                        <div class="table-scroll-container">
+
+                            <table class="sleek-dashboard-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Claim ID</th>
+
+                                        <th>Employee</th>
+
+                                        <th>Approved Amount</th>
+
+                                        <th>Approved Date</th>
+
+                                        <th>Action</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    {% for claim in pending_claims %}
+
+                                    <tr>
+
+                                        <td><button class="claim-id-link" onclick="viewClaim({{ claim.id }})">CLM-{{
+
+                                                claim.id }}</button></td>
+
+                                        <td>
+
+                                            <div class="employee-cell-meta">
+
+                                                <span class="employee-name-bold">{{ claim.employee_name }}</span>
+
+                                                <span class="employee-dept-subtitle">{{ claim.email }}</span>
+
+                                            </div>
+
+                                        </td>
+
+                                        <td><span class="amount-value-bold">₹{{ "{:,.2f}".format(claim.amount) }}</span>
+
+                                        </td>
+
+                                        <td><span class="date-text-regular">{{ claim.created_at.strftime('%b %d, %Y') if
+
+                                                claim.created_at else 'N/A' }}</span></td>
+
+                                        <td>
+
+                                            {% if claim.account_action %}
+
+                                            <div class="action-display-container">
+
+                                                <span class="tag account-action-{{ claim.account_action|lower }}"
+                                                    style="font-weight: bold;">
+
+                                                    {{ claim.account_action }}
+
+                                                </span>
+
+                                                <button class="btn-edit-action"
+                                                    onclick="openEditActionModal({{ claim.id }}, '{{ claim.account_action }}')">
+
+                                                    <i class="fas fa-edit"></i> Edit
+
+                                                </button>
+
+                                            </div>
+
+                                            {% else %}
+
+                                            <div class="action-dropdown-container">
+
+                                                <button class="btn-process-payment-action"
+                                                    onclick="toggleActionDropdown({{ claim.id }})">Take Action</button>
+
+                                                <div id="action-dropdown-{{ claim.id }}" class="action-dropdown-menu">
+
+                                                    <button class="dropdown-action-btn btn-paid"
+                                                        onclick="performAccountAction({{ claim.id }}, 'Paid')">
+
+                                                        <i class="fas fa-check"></i> Paid
+
+                                                    </button>
+
+                                                    <button class="dropdown-action-btn btn-hold"
+                                                        onclick="performAccountAction({{ claim.id }}, 'Hold')">
+
+                                                        <i class="fas fa-pause"></i> Hold
+
+                                                    </button>
+
+                                                    <button class="dropdown-action-btn btn-reject"
+                                                        onclick="performAccountAction({{ claim.id }}, 'Reject')">
+
+                                                        <i class="fas fa-times"></i> Reject
+
+                                                    </button>
+
+                                                </div>
+
+                                            </div>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                    </tr>
+
+                                    {% else %}
+
+                                    <tr>
+
+                                        <td colspan="5" style="text-align: center; padding: 20px; color: #64748b;">No
+
+                                            pending payments</td>
+
+                                    </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="dashboard-content-card" id="all-payments">
+
+                        <div class="card-header-bar">
+
+                            <h2>Recent Payments</h2>
+
+                            <button class="btn-view-all">View All</button>
+
+                        </div>
+
+                        <div class="table-scroll-container">
+
+                            <table class="sleek-dashboard-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Claim ID</th>
+
+                                        <th>Employee</th>
+
+                                        <th>Paid Amount</th>
+
+                                        <th>UTR / Transaction Ref</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    {% for claim in recent_claims %}
+
+                                    <tr>
+
+                                        <td><button class="claim-id-link" onclick="viewClaim({{ claim.id }})">CLM-{{
+
+                                                claim.id }}</button></td>
+
+                                        <td>
+
+                                            <div class="employee-cell-meta">
+
+                                                <span class="employee-name-bold">{{ claim.employee_name }}</span>
+
+                                                <span class="employee-dept-subtitle">{{ claim.email }}</span>
+
+                                            </div>
+
+                                        </td>
+
+                                        <td><span class="amount-value-bold" style="color: #10b981;">₹{{
+
+                                                "{:,.2f}".format(claim.amount) }}</span>
+
+                                        </td>
+
+                                        <td><span class="date-text-regular" style="font-family: monospace;">{{ claim.id
+
+                                                }}</span></td>
+
+                                    </tr>
+
+                                    {% else %}
+
+                                    <tr>
+
+                                        <td colspan="4" style="text-align: center; padding: 20px; color: #64748b;">No
+
+                                            recent payments</td>
+
+                                    </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+            </section>
+
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- Edit Action Modal -->
+
+    <div id="editActionModal"
+        style="display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.6);">
+
+        <div style="background: white; width: 400px; margin: 15% auto; padding: 25px; border-radius: 10px;">
+
+            <h3>Edit Account Action</h3>
+
+            <form id="editActionForm" action="/update-account-action" method="POST">
+
+                <input type="hidden" name="claim_id" id="edit_claim_id">
+
+                <div style="margin: 15px 0;">
+
+                    <label style="display:block; margin-bottom: 8px; font-weight: bold;">Select New Action:</label>
+
+                    <select name="new_action" id="edit_new_action"
+                        style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px;">
+
+                        <option value="Paid">Paid</option>
+
+                        <option value="Hold">Hold</option>
+
+                        <option value="Reject">Reject</option>
+
+                    </select>
+
+                </div>
+
+                <div style="margin-top:15px; text-align:right;">
+
+                    <button type="button" onclick="closeEditActionModal()"
+                        style="background:#64748b; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; margin-right:10px;">Cancel</button>
+
+                    <button type="submit"
+                        style="background:#D4AF37; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer;">Update</button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        function viewClaim(claimId) {
+
+            // Navigate to claim details page
+
+            window.location.href = `/account-claim-details/${claimId}`;
+
+        }
+
+
+
+        function toggleActionDropdown(claimId) {
+
+            // Close all other dropdowns first
+
+            document.querySelectorAll('.action-dropdown-menu').forEach(dropdown => {
+
+                if (dropdown.id !== `action-dropdown-${claimId}`) {
+
+                    dropdown.classList.remove('show');
+
+                }
+
+            });
+
+            // Toggle the clicked dropdown
+
+            document.getElementById(`action-dropdown-${claimId}`).classList.toggle('show');
+
+        }
+
+
+
+        function performAccountAction(claimId, action) {
+
+            if (confirm(`Are you sure you want to mark this claim as ${action}?`)) {
+
+                fetch(`/account-action/${claimId}/${action}`, {
+
+                    method: 'POST'
+
+                })
+
+                    .then(response => {
+
+                        if (response.ok) {
+
+                            alert(`Claim marked as ${action} successfully!`);
+
+                            window.location.reload();
+
+                        } else {
+
+                            alert(`Error marking claim as ${action}`);
+
+                        }
+
+                    })
+
+                    .catch(error => {
+
+                        console.error('Error:', error);
+
+                        alert(`Error marking claim as ${action}`);
+
+                    });
+
+            }
+
+            // Close the dropdown
+
+            document.getElementById(`action-dropdown-${claimId}`).classList.remove('show');
+
+        }
+
+
+
+        function openEditActionModal(claimId, currentAction) {
+
+            document.getElementById('edit_claim_id').value = claimId;
+
+            document.getElementById('edit_new_action').value = currentAction;
+
+            document.getElementById('editActionModal').style.display = 'block';
+
+        }
+
+
+
+        function closeEditActionModal() {
+
+            document.getElementById('editActionModal').style.display = 'none';
+
+        }
+
+
+
+        // Close modal when clicking outside
+
+        window.onclick = function (event) {
+
+            if (event.target == document.getElementById('editActionModal')) {
+
+                closeEditActionModal();
+
+            }
+
+            if (!event.target.closest('.action-dropdown-container')) {
+
+                document.querySelectorAll('.action-dropdown-menu').forEach(dropdown => {
+
+                    dropdown.classList.remove('show');
+
+                });
+
+            }
+
+        };
+
+
+
+        // Sidebar navigation
+
+        document.querySelectorAll('.sidebar-menu-item').forEach(item => {
+
+            item.addEventListener('click', function () {
+
+                // Remove active class from all items
+
+                document.querySelectorAll('.sidebar-menu-item').forEach(i => i.classList.remove('active'));
+
+                // Add active class to clicked item
+
+                this.classList.add('active');
+
+            });
+
+        });
+
+    </script>
+
+
+
+</body>
+
+
+
+</html>

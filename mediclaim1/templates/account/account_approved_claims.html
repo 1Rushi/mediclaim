@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediClaim - Approved Claims</title>
+    <link rel="stylesheet" href="/static/css/AccountDashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="account-layout-container">
+
+        <aside class="account-sidebar">
+
+            <div class="sidebar-brand-section">
+                <div class="brand-icon-wrapper">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="brand-details">
+                    <h2>MediClaim</h2>
+                    <p>Account Module</p>
+                </div>
+            </div>
+
+            <div class="sidebar-scroll-menu">
+                <div class="sidebar-section-title">Main</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-dashboard" class="sidebar-menu-item">
+                            <i class="fas fa-sliders-h sidebar-menu-icon"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-section-title">Payments</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-dashboard" class="sidebar-menu-item">
+                            <i class="fas fa-wallet sidebar-menu-icon"></i>
+                            <span>Payment Queue</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/account-all-payments" class="sidebar-menu-item active">
+                            <i class="fas fa-check sidebar-menu-icon"></i>
+                            <span>All Payments</span>
+                        </a>
+                    </li>
+                    
+                </ul>
+
+                <div class="sidebar-section-title">Claims</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-approved-claims" class="sidebar-menu-item">
+                            <i class="fas fa-check-double sidebar-menu-icon"></i>
+                            <span>Approved Claims</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/account-all-claims" class="sidebar-menu-item">
+                            <i class="fas fa-info-circle sidebar-menu-icon"></i>
+                            <span>All Claims</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-section-title">Reports</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a href="/account-payment-reports" class="sidebar-menu-item active">
+                            <i class="fas fa-chart-bar sidebar-menu-icon"></i>
+                            <span>Monthly Summary</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/finance-dashboard" class="sidebar-menu-item">
+                            <i class="fas fa-file-invoice-dollar sidebar-menu-icon"></i>
+                            <span>Payment Reports</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-section-title">Configuration</div>
+                <ul class="sidebar-menu-list">
+                    <li>
+                        <a class="sidebar-menu-item" href="/admin-policies">
+                            <i class="fas fa-sliders-h sidebar-menu-icon"></i>
+                            <span>Policy & Limits</span>
+                        </a>
+                    </li>
+                   
+                </ul>
+            </div>
+
+            <a href="/" class="logout-btn">Logout</a>
+        </aside>
+
+        <main class="account-main-panel">
+
+            <header class="account-header">
+                <div class="header-greeting">
+                    <h1>Approved Claims</h1>
+                    <p>Welcome, {{ name }}</p>
+                </div>
+
+                <div class="header-controls">
+                    <div class="calendar-selector-dropdown">
+                        <i class="fas fa-calendar-alt" style="color: #3b82f6;"></i>
+                        <span>May 2025</span>
+                        <i class="fas fa-chevron-down" style="font-size: 10px; color: #94a3b8;"></i>
+                    </div>
+
+                    <div class="header-notification-button">
+                        <i class="fas fa-bell" style="font-size: 16px;"></i>
+                        <div class="notification-badge-red">5</div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="dashboard-content-columns">
+                <div class="left-panel-tables-stack">
+
+                    <div class="dashboard-content-card">
+                        <div class="card-header-bar">
+                            <div class="gold-line"></div>
+                            <h2>All Approved Claims</h2>
+                        </div>
+                        <div class="table-scroll-container">
+                            <table class="sleek-dashboard-table">
+                                <thead>
+                                    <tr>
+                                        <th>Claim ID</th>
+                                        <th>Employee</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Account Action</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for claim in approved_claims %}
+                                    <tr>
+                                        <td><button class="claim-id-link">CLM-{{ claim.id }}</button></td>
+                                        <td>
+                                            <div class="employee-cell-meta">
+                                                <span class="employee-name-bold">{{ claim.employee_name }}</span>
+                                                <span class="employee-dept-subtitle">{{ claim.email }}</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="date-text-regular">{{ claim.claim_type }}</span></td>
+                                        <td><span class="amount-value-bold">₹{{ "{:,.2f}".format(claim.amount) }}</span></td>
+                                        <td><span class="tag {{ claim.status|lower }}">{{ claim.status }}</span></td>
+                                        <td>
+                                            {% if claim.account_action %}
+                                                <span class="tag account-action-{{ claim.account_action|lower }}" style="font-weight: bold;">
+                                                    {{ claim.account_action }}
+                                                </span>
+                                            {% else %}
+                                                <span style="color: #94a3b8; font-style: italic;">Pending</span>
+                                            {% endif %}
+                                        </td>
+                                        <td><span class="date-text-regular">{{ claim.created_at.strftime('%b %d, %Y') if claim.created_at else 'N/A' }}</span></td>
+                                    </tr>
+                                    {% else %}
+                                    <tr>
+                                        <td colspan="7" style="text-align: center; padding: 20px; color: #64748b;">No approved claims found</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Sidebar navigation
+        document.querySelectorAll('.sidebar-menu-item').forEach(item => {
+            item.addEventListener('click', function () {
+                // Remove active class from all items
+                document.querySelectorAll('.sidebar-menu-item').forEach(i => i.classList.remove('active'));
+                // Add active class to clicked item
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+
+</html>

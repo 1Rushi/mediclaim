@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions | Portal</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        /* matching your dashboard theme */
+        body {
+            background-color: #f4f7f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .terms-container {
+            background: white;
+            width: 90%;
+            max-width: 700px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #d4af37;
+            /* Your Gold Theme */
+        }
+
+        .gold-line {
+            width: 50px;
+            height: 4px;
+            background: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        h5 {
+            color: #333;
+            margin-top: -19px;
+            font-size: 13px;
+        }
+
+        .terms-content {
+            height: 350px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .terms-content h3 {
+            color: #d4af37;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .terms-content p {
+            margin-bottom: 15px;
+        }
+
+        /* Checkbox Styling */
+        .agreement-section {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 25px 0;
+            cursor: pointer;
+        }
+
+        .agreement-section input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #d4af37;
+        }
+
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        /* .btn-accept {
+            background: #d4af37;
+            color: white;
+        }
+
+        .btn-accept:hover:not(:disabled) {
+            background: #b8962d;
+            transform: translateY(-2px);
+        }
+
+        .btn-accept:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            opacity: 0.7;
+        } */
+
+        .btn-back {
+            background: #f1f1f1;
+            color: #0f0f0f;
+            border: #000 solid 1px;
+        }
+
+        .btn-back:hover {
+            background: #1d32f7;
+            color: #070707;
+        }
+
+        /* Custom Scrollbar */
+        .terms-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .terms-content::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="terms-container">
+        <div class="gold-line"></div>
+        <h2>Terms & Conditions</h2>
+        <h5>ICICI Lombard Group Health Insurance</h5>
+        <p>Please read the following terms before using the Claim Management System.</p>
+
+        <div class="terms-content" id="termsBox">
+            <h3>1.Hospitalization Rules</h3>
+
+            <li>
+                <p>24-Hour Rule: To qualify for a mediclaim, the patient must be admitted to a hospital for a minimum of
+                    24 consecutive hours.</p>
+            </li>
+
+            <li>
+                <p>Exception (Daycare): Specific treatments like Dialysis, Chemotherapy, Eye Surgery (Cataract), and
+                    Kidney Stone removal are covered even if the stay is less than 24 hours.</p>
+            </li>
+
+            <h3>2. Coverage Benefits</h3>
+            <li>
+                <p>Pre-Hospitalization: Expenses (Doctor fees, tests) incurred up to 30 days before admission are
+                    covered.</p>
+            </li>
+            <li>
+                <p>Post-Hospitalization: Expenses (Follow-up tests, medicines) incurred up to 60 days after discharge
+                    are covered.</p>
+            </li>
+
+            <h3>3. Important Exclusions (Not Covered)</h3>
+           <li><p>OPD/Pharmacy: General chemist bills or doctor consultations that do not lead to hospitalization.</p></li>
+            <li><p>Dental: Not covered unless it is the result of an accidental injury.</p></li>
+
+            <h3>4.Document Checklist for Upload</h3>
+            <li><p>Final Hospital Bill (Itemized).</p></li>
+            <li><p>Payment Receipts (Stamped by the hospital).</p></li>
+
+            <h3>5. Processing Time</h3>
+            <p>While we strive for speed, claim approval typically takes 5-7 business days. Please do not contact
+                support regarding status updates until this window has passed.</p>
+
+            <h3>6.Medical Query</h3>
+            <li><p>If a document is missing, they will send a "Query," which pauses the time</p></li>
+        </div>
+
+        <form id="termsForm" action="/accept-terms" method="POST">
+            <!-- <div class="agreement-section">
+                <input type="checkbox" id="agree" name="agree">
+                <label for="agree">I have read, understood, and agree to abide by the terms and conditions stated above.</label>
+            </div> -->
+
+            <div class="btn-group">
+                <!-- <button type="submit" id="submitBtn" class="btn btn-accept" disabled>Accept & Proceed</button> -->
+                <a href="/employee-dashboard" class="btn btn-back">Back</a>
+                
+            </div>
+        </form>
+    </div>
+
+    <!-- <script>
+        const checkbox = document.getElementById('agree');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Logic: Enable button only if checkbox is checked
+        checkbox.addEventListener('change', function() {
+            submitBtn.disabled = !this.checked;
+        });
+
+        // Optional: Alert on Decline
+        document.querySelector('.btn-decline').onclick = function() {
+            return confirm("Declining the terms will log you out. Are you sure?");
+        };
+    </script> -->
+
+</body>
+
+</html>

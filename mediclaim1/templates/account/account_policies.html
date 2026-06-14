@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Employee Policies</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .search-container {
+            margin-bottom: 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: #d4af37;
+        }
+
+        .policy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .policy-card {
+            background: white;
+            border-radius: 12px;
+            border-top: 5px solid #d4af37;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+
+        .emp-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .emp-id {
+            font-size: 11px;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .policy-info {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .label {
+            color: #64748b;
+        }
+
+        .value {
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 15px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .expired {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .pending {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        #no-results {
+            display: none;
+            text-align: center;
+            padding: 50px;
+            grid-column: 1 / -1;
+        }
+
+
+        /* Add these specific styles to your Admin Page <style> block */
+        .policy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .admin-policy-card {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .chip-icon {
+            width: 40px;
+            height: 28px;
+            background: #d4af37;
+            border-radius: 4px;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+
+        .balance-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .progress-container {
+            background: rgba(255, 255, 255, 0.1);
+            height: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #d4af37;
+            border-radius: 5px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .emp-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            opacity: 0.7;
+            letter-spacing: 1px;
+        }
+    .main-content { margin-left: 260px; padding: 2rem; }
+</style>
+</head>
+
+<body>
+    <aside class="account-sidebar">
+
+        <div class="sidebar-brand-section">
+            <div class="brand-icon-wrapper">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="brand-details">
+                <h2>MediClaim</h2>
+                <p>Account Module</p>
+            </div>
+        </div>
+
+        <div class="sidebar-scroll-menu">
+            <div class="sidebar-section-title">Main</div>
+            <ul class="sidebar-menu-list">
+                <li>
+                    <a href="/account-dashboard" class="sidebar-menu-item">
+                        <i class="fas fa-sliders-h sidebar-menu-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-section-title">Payments</div>
+            <ul class="sidebar-menu-list">
+                <li>
+                    <a href="/account-dashboard" class="sidebar-menu-item">
+                        <i class="fas fa-wallet sidebar-menu-icon"></i>
+                        <span>Payment Queue</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/account-all-payments" class="sidebar-menu-item active">
+                        <i class="fas fa-check sidebar-menu-icon"></i>
+                        <span>All Payments</span>
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="sidebar-section-title">Claims</div>
+            <ul class="sidebar-menu-list">
+                <li>
+                    <a href="/account-approved-claims" class="sidebar-menu-item">
+                        <i class="fas fa-check-double sidebar-menu-icon"></i>
+                        <span>Approved Claims</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/account-all-claims" class="sidebar-menu-item">
+                        <i class="fas fa-info-circle sidebar-menu-icon"></i>
+                        <span>All Claims</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-section-title">Reports</div>
+            <ul class="sidebar-menu-list">
+                <li>
+                    <a href="/account-payment-reports" class="sidebar-menu-item active">
+                        <i class="fas fa-chart-bar sidebar-menu-icon"></i>
+                        <span>Monthly Summary</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/finance-dashboard" class="sidebar-menu-item">
+                        <i class="fas fa-file-invoice-dollar sidebar-menu-icon"></i>
+                        <span>Payment Reports</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-section-title">Configuration</div>
+            <ul class="sidebar-menu-list">
+                <li>
+                    <a class="sidebar-menu-item active" href="/account-policies">
+                        <i class="fas fa-sliders-h sidebar-menu-icon"></i>
+                        <span>Policy & Limits</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+        <a href="/" class="logout-btn">Logout</a>
+    </aside>
+    <!-- <div class="sidebar">
+        <div style="text-align:center; margin-bottom:15px;">
+            <img src="/static/images/image (5).png" alt="Logo" style="width:100px;">
+        </div>
+        <ul class="admin_nav">
+            <li><a class="nav-item" href="/account-dashboard">Dashboard</a></li>
+            <li><a class="nav-item active" href="/account-policies">Policy Cards</a></li>
+        </ul>
+        <a href="/" class="logout-btn">Logout</a>
+    </div> -->
+
+    <div class="main-content">
+        <header>
+            <h1>Employee Policy Directory</h1>
+        </header>
+
+        <div class="search-container">
+            <input type="text" id="policySearch" class="search-input" placeholder="Search..."
+                onkeyup="filterPolicies()">
+        </div>
+
+
+
+        <div class="policy-grid" id="policyGrid">
+            {% for p in policies %}
+            <div class="admin-policy-card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div class="chip-icon"></div>
+                    <div style="text-align: right;">
+                        <span class="emp-label">Employee ID</span><br>
+                        <strong>#{{ p.emp_id }}</strong>
+                    </div>
+                </div>
+
+                <div style="margin: 15px 0;">
+                    <span class="emp-label">Policy Holder</span><br>
+                    <span style="font-size: 1.2rem; font-weight: bold; color: #d4af37;">{{ p.emp_name }}</span>
+                </div>
+
+                <div style="font-family: monospace; letter-spacing: 2px; margin-bottom: 15px; opacity: 0.9;">
+                    POL-{{ p.emp_id }}00-8892-XXXX
+                </div>
+
+                <div class="balance-box">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="emp-label">Coverage Used</span>
+                        <span style="font-size: 0.9rem;">{{ p.used_percent|round(1) }}%</span>
+                    </div>
+
+                    <div class="progress-container">
+                        <!-- <div class="progress-bar" style="width: {{ p.used_percent }}%;"></div> -->
+                    </div>
+
+                    <div class="stat-row">
+                        <div>
+                            <span class="emp-label" style="display:block;">Total Limit</span>
+                            <strong>₹{{ "{:,.0f}".format(p.total_limit) }}</strong>
+                        </div>
+                        <div style="text-align: right;">
+                            <span class="emp-label" style="display:block;">Remaining</span>
+                            <strong style="color: #10b981;">₹{{ "{:,.0f}".format(p.remaining) }}</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <script>
+        // function filterPolicies() {
+        //     let input = document.getElementById('policySearch').value.toLowerCase();
+        //     let cards = document.getElementsByClassName('policy-card');
+        //     let visibleCount = 0;
+        //     for (let card of cards) {
+        //         let text = card.innerText.toLowerCase();
+        //         if (text.includes(input)) {
+        //             card.style.display = "";
+        //             visibleCount++;
+        //         } else {
+        //             card.style.display = "none";
+        //         }
+        //     }
+        //     document.getElementById('no-results').style.display = visibleCount === 0 ? "block" : "none";
+        // }
+
+
+        function filterPolicies() {
+            // 1. Get the search text and make it lowercase
+            let input = document.getElementById('policySearch').value.toLowerCase();
+
+            // 2. Get all the new "Admin Policy Cards"
+            let cards = document.getElementsByClassName('admin-policy-card');
+            let visibleCount = 0;
+
+            for (let i = 0; i < cards.length; i++) {
+                // 3. Get all the text inside the card (Name, ID, etc.)
+                let cardText = cards[i].innerText.toLowerCase();
+
+                // 4. If the text matches the search, show it; otherwise, hide it
+                if (cardText.includes(input)) {
+                    cards[i].style.display = "block"; // Show
+                    visibleCount++;
+                } else {
+                    cards[i].style.display = "none";  // Hide
+                }
+            }
+
+            // 5. Show "No results" message if nothing was found
+            const noResults = document.getElementById('no-results');
+            if (noResults) {
+                noResults.style.display = (visibleCount === 0) ? "block" : "none";
+            }
+        }
+    </script>
+</body>
+
+</html>
